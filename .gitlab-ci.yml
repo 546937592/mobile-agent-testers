@@ -81,13 +81,14 @@ android-testers:
       KEY=$(sha256sum results_public.pem | cut -d' ' -f1)
       [ "$KEY" != "$TEMPLATE_KEY" ] || [ "$CI_PROJECT_PATH" = pierridotite/mobile-agent-testers ] || { echo "results_public.pem is still the template's key: run ./setup.sh, which creates your key and commits it"; exit 1; }
     - bash scripts/build/android.sh "$APP_DIR" "$FRAMEWORK"
-    # LOCALE, DEVICE and GEO come from personas.json for $PERSONA, through the same
-    # matrix.py the GitHub plan job uses (run_agent.sh reads all three under set -u).
+    # The persona's settings come from personas.json for $PERSONA, through the same
+    # matrix.py the GitHub plan job uses, with the same variable names as its env.
     - |
       eval "$(PERSONAS="$PERSONA" PLATFORM=android python3 scripts/matrix.py | python3 -c '
       import json, sys, shlex
       row = json.loads(sys.stdin.read().split("=", 1)[1])[0]
-      print("export LOCALE=%s DEVICE=%s GEO=%s" % (shlex.quote(row["locale"]), shlex.quote(row["device"]), shlex.quote(row["geo"])))')"
+      keys = ("locale", "device", "geo", "font_scale", "theme", "increase_contrast", "color_filter", "network")
+      print("export " + " ".join("%s=%s" % (k.upper(), shlex.quote(str(row[k]))) for k in keys))')"
     - bash scripts/android/run_agent.sh
   after_script:
     # The agent can write to the workspace and this step runs a script by name
