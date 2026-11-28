@@ -39,7 +39,7 @@ shell-scripts:
   stage: test
   image: debian:stable-slim
   before_script:
-    - apt-get update -qq && apt-get install -y -qq shellcheck
+    - apt-get update -qq && apt-get install -y -qq git shellcheck
   script:
     - for f in $(git ls-files '*.sh'); do bash -n "$f"; done
     - shellcheck -S warning $(git ls-files '*.sh')
@@ -73,8 +73,21 @@ android-testers:
     MODEL: sonnet
     BLOCK_HOSTS: app.posthog.com eu.i.posthog.com us.i.posthog.com graph.facebook.com api.mixpanel.com api2.amplitude.com
   script:
-    - 'test -s results_public.pem || { echo "results_public.pem is missing - run ./setup.sh first"; exit 1; }'
+    # Fail closed on the template's shipped key, not only on a missing file: PRIVACY.md
+    # promises the results are encrypted to a key the user holds the private half of.
+    - |
+      test -s results_public.pem || { echo "results_public.pem is missing: run ./setup.sh first"; exit 1; }
+      TEMPLATE_KEY=3852fd09efc2d4fca26e8154e0595b241b82b850ddcc78bbee2961b03fb3a551
+      KEY=$(sha256sum results_public.pem | cut -d' ' -f1)
+      [ "$KEY" != "$TEMPLATE_KEY" ] || [ "$CI_PROJECT_PATH" = pierridotite/mobile-agent-testers ] || { echo "results_public.pem is still the template's key: run ./setup.sh, which creates your key and commits it"; exit 1; }
     - bash scripts/build/android.sh "$APP_DIR" "$FRAMEWORK"
+    # LOCALE, DEVICE and GEO come from personas.json for $PERSONA, through the same
+    # matrix.py the GitHub plan job uses (run_agent.sh reads all three under set -u).
+    - |
+      eval "$(PERSONAS="$PERSONA" PLATFORM=android python3 scripts/matrix.py | python3 -c '
+      import json, sys, shlex
+      row = json.loads(sys.stdin.read().split("=", 1)[1])[0]
+      print("export LOCALE=%s DEVICE=%s GEO=%s" % (shlex.quote(row["locale"]), shlex.quote(row["device"]), shlex.quote(row["geo"])))')"
     - bash scripts/android/run_agent.sh
   after_script:
     # The agent can write to the workspace and this step runs a script by name
