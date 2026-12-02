@@ -67,7 +67,7 @@ Measured on 2 December 2026, same LocalSend APK and the same 10 Android personas
 | Sonnet, with both changes | 24 | $0.14 | $0.0059 (31% less) |
 | Haiku, with both changes | 41 | $0.03 | $0.0007 |
 
-Haiku takes more turns and more screenshots for the same mission, and still costs about 5 times less than Sonnet. Whether its reports are as good has not been checked yet.
+Haiku takes more turns and more screenshots for the same mission, and still costs about 5 times less than Sonnet. Whether its reports are as good has not been checked yet. The whole measurement is in [runs/cost-2026-12.md](runs/cost-2026-12.md).
 
 ### Haiku first, a larger model only where it is needed
 
