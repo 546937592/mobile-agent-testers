@@ -59,9 +59,19 @@ Two changes cut that bill with no change to what the agent sees or does. [script
 - **The 5-minute cache.** These runs wrote the 1-hour cache, which costs twice the input price to write, against 1.25 times for the 5-minute one. An agent's turns come seconds apart, so the short one is enough: `FORCE_PROMPT_CACHING_5M=1`. On the runs above, that is about 18% less.
 - **Only the tools the agents use.** Each request carried the description of every built-in tool of Claude Code, though the agents may only use `Bash`, `Read`, `Write` and `Edit`. The agents now get these four only (`--tools`), so every turn reads fewer tokens.
 
+Measured on 2 December 2026, same LocalSend APK and the same 10 Android personas (runs [46881439882](https://github.com/pierridotite/mobile-agent-testers/actions/runs/46881439882) and [46881426425](https://github.com/pierridotite/mobile-agent-testers/actions/runs/46881426425), costs as the public log rounds them):
+
+| | Turns per agent | Cost per agent | Cost per turn |
+|---|---|---|---|
+| Sonnet, before (the 20 runs above) | 25 | $0.21 | $0.0085 |
+| Sonnet, with both changes | 24 | $0.14 | $0.0059 (31% less) |
+| Haiku, with both changes | 41 | $0.03 | $0.0007 |
+
+Haiku takes more turns and more screenshots for the same mission, and still costs about 5 times less than Sonnet. Whether its reports are as good has not been checked yet.
+
 ### Haiku first, a larger model only where it is needed
 
-With `map=robot+haiku` (Android, [docs/dashboard.md](dashboard.md)), the robot maps what it can with no model, Claude Haiku tries the forms the robot could not pass, and your `model` (Sonnet by default) is called only when Haiku opened no screen the robot had not found. `map-stats.json` keeps the cost of each try apart. With the same token counts as above, a Haiku turn costs about 15 times less than a Sonnet one. How often Haiku gets through a form on its own has not been measured yet.
+With `map=robot+haiku` (Android, [docs/dashboard.md](dashboard.md)), the robot maps what it can with no model, Claude Haiku tries the forms the robot could not pass, and your `model` (Sonnet by default) is called only when Haiku opened no screen the robot had not found. `map-stats.json` keeps the cost of each try apart. How often Haiku gets through a form on its own has not been measured yet.
 
 - Fewer phones: pick the devices that matter to you (`-f android_personas=anna,malik`).
 - Shorter sessions: your brief can lower the budget of about 30 actions.
