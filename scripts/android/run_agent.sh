@@ -103,34 +103,53 @@ export ECR_REAL_ADB
 ALLOWED="Bash(adb:*),Bash(python3 scripts/android/screen.py:*),Bash(python3 scripts/android/type.py:*),Bash(sleep:*),Bash(ls:*),Bash(mkdir:*),Read(AGENT_BRIEF.md),Read(briefs/**),Read(personas.json),Read(bug_report.md),Read(results/**),Write(./results/**),Edit(./results/**)"
 SETTINGS="Device: ${DEVICE}, font scale x${FONT_SCALE:-1.0}, theme ${THEME:-light}${A11Y}, language $LOCALE."
 CODE=0
+# The map maker's agent, for the forms the robot could not pass: map_agent <model> <folder>
+map_agent() {
+  local model=$1 dir=$2
+  mkdir -p "$dir"
+  ECR_ACTION_LOG="$PWD/$dir/actions.tsv"; export ECR_ACTION_LOG; : > "$ECR_ACTION_LOG"
+  adb shell am force-stop "$APP_ID"; adb shell pm clear "$APP_ID" >/dev/null   # a clean start, as the trace's launchApp
+  adb shell monkey -p "$APP_ID" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 6
+  PATH="$PWD/scripts/android/shim:$PATH" claude -p "Read briefs/map.md and personas.json. A robot with no model already mapped this app: results/$PERSONA/report.md lists the screens it found and, under 'Forms the robot could not pass', the forms where it stopped. Do not map again what it found: go to each of those forms, find what they need to go further (test data only) and map the screens behind them. Your folder is $dir: take screenshots with python3 scripts/android/screen.py $dir NN, and write report.md and findings.json there. PERSONA=$PERSONA PLATFORM=android APP_ID=$APP_ID. $SETTINGS" \
+    --model "$model" --max-turns 200 --output-format json --tools "$AGENT_TOOLS" --allowedTools "$ALLOWED" \
+    > results/agent-output.json 2> results/agent-errors.txt
+  CODE=$?
+  python3 scripts/agent_status.py results/agent-output.json results/agent-errors.txt "$PERSONA" || true
+  python3 scripts/ecr_trace.py "$dir" --persona "$PERSONA" --app-id "$APP_ID" --agent-output results/agent-output.json || true
+}
 case "${MAP:-none}" in
-  robot|robot+agent)
+  robot|robot+agent|robot+haiku)
     PATH="$PWD/scripts/android/shim:$PATH" python3 scripts/android/crawl.py "results/$PERSONA" --app-id "$APP_ID" --persona "$PERSONA" || true
     BLOCKED=$(python3 -c 'import json,sys; print(len(json.load(open(sys.argv[1])).get("blocked", [])))' "results/$PERSONA/findings.json" 2>/dev/null || echo 0)
-    if [ "$MAP" = robot+agent ] && [ "$BLOCKED" -gt 0 ]; then
+    if [ "$MAP" != robot ] && [ "$BLOCKED" -gt 0 ]; then
       source scripts/llm_env.sh || exit 1
       AGENT_DIR="results/$PERSONA/agent"
-      mkdir -p "$AGENT_DIR"
-      ECR_ACTION_LOG="$PWD/$AGENT_DIR/actions.tsv"; export ECR_ACTION_LOG; : > "$ECR_ACTION_LOG"
-      adb shell am force-stop "$APP_ID"; adb shell pm clear "$APP_ID" >/dev/null   # a clean start, as the trace's launchApp
-      adb shell monkey -p "$APP_ID" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 6
-      PATH="$PWD/scripts/android/shim:$PATH" claude -p "Read briefs/map.md and personas.json. A robot with no model already mapped this app: results/$PERSONA/report.md lists the screens it found and, under 'Forms the robot could not pass', the forms where it stopped. Do not map again what it found: go to each of those forms, find what they need to go further (test data only) and map the screens behind them. Your folder is $AGENT_DIR: take screenshots with python3 scripts/android/screen.py $AGENT_DIR NN, and write report.md and findings.json there. PERSONA=$PERSONA PLATFORM=android APP_ID=$APP_ID. $SETTINGS" \
-        --model "${MODEL:-sonnet}" --max-turns 200 --output-format json --allowedTools "$ALLOWED" \
-        > results/agent-output.json 2> results/agent-errors.txt
-      CODE=$?
-      python3 scripts/agent_status.py results/agent-output.json results/agent-errors.txt "$PERSONA" || true
-      python3 scripts/ecr_trace.py "$AGENT_DIR" --persona "$PERSONA" --app-id "$APP_ID" --agent-output results/agent-output.json || true
-    elif [ "$MAP" = robot+agent ]; then
+      # robot+haiku: Haiku tries the forms first; the model input (Sonnet by default) is
+      # called only when Haiku opened no screen the robot had not found
+      if [ "$MAP" = robot+haiku ] && [ -z "${LLM_BASE_URL:-}" ] && [ "${MODEL:-sonnet}" != haiku ]; then
+        map_agent haiku "$AGENT_DIR"
+        NEW=$(python3 scripts/map_stats.py "results/$PERSONA" --agent-output results/agent-output.json --new-by-agent 2>/dev/null || echo 0)
+        if [ "${NEW:-0}" -gt 0 ]; then
+          echo "map: Haiku opened $NEW more screens, no larger model called"
+        else
+          echo "map: Haiku opened no new screen, the forms go to ${MODEL:-sonnet}"
+          mv "$AGENT_DIR" "results/$PERSONA/agent-haiku"; mv results/agent-output.json results/agent-output-haiku.json
+          map_agent "${MODEL:-sonnet}" "$AGENT_DIR"
+        fi
+      else
+        map_agent "${MODEL:-sonnet}" "$AGENT_DIR"
+      fi
+    elif [ "$MAP" != robot ]; then
       echo "map: the robot passed every form, no agent called"
     fi
-    python3 scripts/map_stats.py "results/$PERSONA" --agent-output results/agent-output.json || true ;;
+    python3 scripts/map_stats.py "results/$PERSONA" --agent-output results/agent-output.json --haiku-output results/agent-output-haiku.json || true ;;
   *)
     source scripts/llm_env.sh || exit 1
     ECR_ACTION_LOG="$PWD/results/$PERSONA/actions.tsv"
     export ECR_ACTION_LOG
     : > "$ECR_ACTION_LOG"
     PATH="$PWD/scripts/android/shim:$PATH" claude -p "Read $BRIEF and personas.json, then do the mission until the final report. PERSONA=$PERSONA PLATFORM=android APP_ID=$APP_ID. $SETTINGS Report anything that does not fit this screen (cut text, off-screen buttons, broken layout)." \
-      --model "${MODEL:-sonnet}" --max-turns 400 --output-format json --allowedTools "$ALLOWED" \
+      --model "${MODEL:-sonnet}" --max-turns 400 --output-format json --tools "$AGENT_TOOLS" --allowedTools "$ALLOWED" \
       > results/agent-output.json 2> results/agent-errors.txt
     CODE=$?
     python3 scripts/agent_status.py results/agent-output.json results/agent-errors.txt "$PERSONA" || true

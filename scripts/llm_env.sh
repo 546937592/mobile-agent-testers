@@ -5,6 +5,13 @@
 # the provider's model name. Nothing changes when LLM_BASE_URL is empty.
 # Results depend on how well that model reads screenshots and reasons:
 # see docs/cheaper-models.md.
+# Spend less with any model (docs/cheaper-models.md, "Where the money goes"):
+# - an agent's turns come seconds apart, so the 5-minute prompt cache is enough;
+#   the 1-hour one costs 2x the input price to write, the 5-minute one 1.25x
+# - each request carries only the built-in tools the agents may use (AGENT_TOOLS),
+#   not the dozen others Claude Code would describe on every turn
+export FORCE_PROMPT_CACHING_5M="${FORCE_PROMPT_CACHING_5M:-1}"
+AGENT_TOOLS="${AGENT_TOOLS:-Bash,Read,Write,Edit}"
 if [ -n "${LLM_BASE_URL:-}" ]; then
   if [ -z "${LLM_API_KEY:-}" ]; then
     echo "llm_base_url is set, but the LLM_API_KEY secret is empty" >&2

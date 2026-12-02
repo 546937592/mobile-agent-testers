@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Cheaper agent runs**: every run uses the 5-minute prompt cache (`FORCE_PROMPT_CACHING_5M=1`) and sends only the four tools the agents may use (`--tools Bash,Read,Write,Edit`). Writing the cache was half the bill of the measured LocalSend runs: [docs/cheaper-models.md](docs/cheaper-models.md).
+- **`map=robot+haiku`** (Android): Claude Haiku tries the forms the robot could not pass, and your model is called only when Haiku opened no new screen. `map-stats.json` keeps both costs apart.
 - **Summary findings normalization**: `scripts/summarize.py` now normalizes issue severities (`"BLOCKER"`, `"Major"`) to lowercase so mixed-case severities are not downgraded or misranked in `SUMMARY.md` and `scripts/notify.py`, and coerces non-string `title`, `screen`, and `issues` fields in `findings.json` without crashing.
 - **Android screen element filtering**: `scripts/android/screen.py` now parses signed UIAutomator `bounds` (avoiding phantom on-screen tap targets from negative off-screen coordinates), skips zero-size or off-screen elements, and collapses multiline labels onto one line.
 - **NativeScript builds (beta)**: `scripts/build/detect.sh` detects NativeScript apps (`nativescript.config.*` or `@nativescript/core` / `tns-core-modules` in `package.json`), and `scripts/build/android.sh` and `scripts/build/ios.sh` build a debug APK (`ns build android`) and an iOS Simulator `.app` (`ns build ios`), forwarding `build_args` / `BUILD_ARGS`. Beta: the tests use a stand-in for `ns`, no real NativeScript app has been built with it yet.

@@ -44,6 +44,25 @@ Then open that persona's screenshots and report. Did it see the screen? Did it g
 
 ## 3. Spend less with any model
 
+### Where the money goes
+
+Measured on the 20 LocalSend explorations of the ECR paper (Claude Sonnet, 17 to 46 turns, $0.16 to $0.36 each, $4.24 in all), from the token counts Claude Code reports:
+
+| Part of the bill | Share | Why |
+|---|---|---|
+| Writing the prompt cache | 49% | Each turn adds a screenshot and an element list, written once to the cache |
+| Reading the prompt cache | 28% | Each turn reads again Claude Code's instructions, the tool list and the history so far, about 24,000 tokens |
+| The agent's answers | 23% | About 200 tokens per turn |
+
+Two changes cut that bill with no change to what the agent sees or does. [scripts/llm_env.sh](../scripts/llm_env.sh) applies both to every run:
+
+- **The 5-minute cache.** These runs wrote the 1-hour cache, which costs twice the input price to write, against 1.25 times for the 5-minute one. An agent's turns come seconds apart, so the short one is enough: `FORCE_PROMPT_CACHING_5M=1`. On the runs above, that is about 18% less.
+- **Only the tools the agents use.** Each request carried the description of every built-in tool of Claude Code, though the agents may only use `Bash`, `Read`, `Write` and `Edit`. The agents now get these four only (`--tools`), so every turn reads fewer tokens.
+
+### Haiku first, a larger model only where it is needed
+
+With `map=robot+haiku` (Android, [docs/dashboard.md](dashboard.md)), the robot maps what it can with no model, Claude Haiku tries the forms the robot could not pass, and your `model` (Sonnet by default) is called only when Haiku opened no screen the robot had not found. `map-stats.json` keeps the cost of each try apart. With the same token counts as above, a Haiku turn costs about 15 times less than a Sonnet one. How often Haiku gets through a form on its own has not been measured yet.
+
 - Fewer phones: pick the devices that matter to you (`-f android_personas=anna,malik`).
 - Shorter sessions: your brief can lower the budget of about 30 actions.
 - The summary calls no model by default. With `SUMMARY_GROUPING=1` it groups duplicates with your local `claude` CLI, and `SUMMARY_MODEL=haiku` makes that call cheaper.

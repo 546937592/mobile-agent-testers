@@ -214,3 +214,31 @@ class MapStatsTest(unittest.TestCase):
         self.assertEqual(result["blocked"], ["Write to us"])
         self.assertEqual(result["agent"], {"num_turns": 12, "total_cost_usd": 0.05})
         self.assertEqual(result["robot"]["taps"], crawler.taps)
+
+    def test_haiku_tried_first_and_the_count_that_decides_the_larger_model(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import contextlib, io
+        import map_stats
+        _, folder, _, _ = CrawlTest().crawl()
+        agent = folder / "agent"
+        agent.mkdir()
+        (agent / "01.xml").write_text(FakeShop().xml(), encoding="utf-8")      # only a screen the robot found
+        (agent / "findings.json").write_text(json.dumps({"mode": "map", "screens_found": [
+            {"name": "Sign-up", "screens": ["01"]}]}))
+        printed = io.StringIO()
+        with contextlib.redirect_stdout(printed):
+            map_stats.main([str(folder), "--new-by-agent"])
+        self.assertEqual(printed.getvalue().strip(), "0")
+        self.assertFalse((folder / "map-stats.json").exists())               # the count writes nothing
+        haiku, big = folder / "haiku.json", folder / "big.json"
+        haiku.write_text(json.dumps({"num_turns": 9, "total_cost_usd": 0.01, "result": "private"}))
+        big.write_text(json.dumps({"num_turns": 14, "total_cost_usd": 0.12, "result": "private"}))
+        printed = io.StringIO()
+        with contextlib.redirect_stdout(printed):
+            map_stats.main([str(folder), "--agent-output", str(big), "--haiku-output", str(haiku)])
+        result = json.loads((folder / "map-stats.json").read_text())
+        self.assertEqual(result["haiku_first"], {"num_turns": 9, "total_cost_usd": 0.01})
+        self.assertIn("after Haiku tried first in 9 turns ($0.01)", printed.getvalue())
+        self.assertNotIn("private", printed.getvalue())
+        # no Haiku file: nothing about Haiku
+        self.assertNotIn("haiku_first", map_stats.stats(folder, big, folder / "missing.json"))
