@@ -69,6 +69,7 @@ adb logcat -c; sleep 5
 # through screens that did not change. No agent is called (docs/dashboard.md, "Only what changed")
 if [ "${MAP:-none}" = changes ]; then
   CHANGES_DIR="results/$PERSONA/changes-map"
+  ECR_REAL_ADB="$(command -v adb)"; export ECR_REAL_ADB   # the shim's real adb: without it the robot sees nothing
   PATH="$PWD/scripts/android/shim:$PATH" python3 scripts/android/crawl.py "$CHANGES_DIR" --app-id "$APP_ID" --persona "$PERSONA" || true
   KEPT=$(python3 scripts/map_diff.py find --app-id "$APP_ID" --traces "${REPLAY_TRACES:-traces}" 2>/dev/null)
   if [ -n "$KEPT" ]; then
