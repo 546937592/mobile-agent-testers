@@ -32,6 +32,22 @@ The robot never taps a control whose name says it deletes, pays, buys or signs o
 
 Open its run together with the persona runs. The map then shows every screen of the app, and the screens no persona reached are marked "No persona came here": a part of the app the testers never saw, or never found.
 
+## Only what changed
+
+Once an app has a map, the next version does not need a full pass. With `map=changes`, a run uses no model at all:
+
+1. The robot maps the new version, as with `map=robot`.
+2. [scripts/map_diff.py](../scripts/map_diff.py) compares that map with the kept one, `traces/<app>/map.json`, by the robot's measure: the same screen shares at least 60% of its controls, or has the same title and one control in common. `changes.md` and `changes.json` list the new screens, the changed ones (which controls came or went), and the kept screens the robot did not reach this time.
+3. With `replay_traces=traces/<app>`, each kept trace of the persona replays once. A trace that still passes went through screens that did not change; one that stops says at which step the app changed.
+
+```bash
+gh workflow run agent-testers.yml -f map=changes -f replay_traces=traces/<app> -f android_personas=anna -f ios_personas=none ...
+```
+
+The first run has no kept map: it leaves its own as `map.json` in the encrypted results. Decrypt the run (`bash scripts/collect.sh <run id>`) and commit that file as `traces/<app>/map.json`, or make it from any robot map with `python3 scripts/map_diff.py save <results dir> --app-id <id> --out traces/<app>/map.json`. It holds the texts of the app's controls, like the kept traces: commit it only if that is fine for your app. When a new version is the one to compare with from now on, save its map over the old one.
+
+The public log only gives counts (`changes: 1 new screens, 3 changed, ...`). Sending an agent only to the new and changed screens is the next step; until then, the list tells you where a persona run is worth its cost.
+
 ## The map
 
 - **One card per screen**, with the screenshot, how many testers came, how many taps, and the findings seen there. Screenshots of the same screen are grouped across languages, text sizes and devices, for free: by the ids of their elements, else by their layout without the texts, and the first screen after a fresh start is one card for every tester. On a run of LocalSend (Flutter, no ids) in 10 languages, 107 screenshots make 20 cards instead of 50.

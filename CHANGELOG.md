@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **`map=changes`** (Android, no model): the robot maps the new version, [scripts/map_diff.py](scripts/map_diff.py) lists the screens that are new, changed or not reached since the kept map (`traces/<app>/map.json`), and the kept traces of `replay_traces` replay once each: [docs/dashboard.md](docs/dashboard.md#only-what-changed).
 - **Cheaper agent runs**: every run uses the 5-minute prompt cache (`FORCE_PROMPT_CACHING_5M=1`) and sends only the four tools the agents may use (`--tools Bash,Read,Write,Edit`). Writing the cache was half the bill of the measured LocalSend runs: [docs/cheaper-models.md](docs/cheaper-models.md).
 - **`map=robot+haiku`** (Android): Claude Haiku tries the forms the robot could not pass, and your model is called only when Haiku opened no new screen. `map-stats.json` keeps both costs apart.
 - **Summary findings normalization**: `scripts/summarize.py` now normalizes issue severities (`"BLOCKER"`, `"Major"`) to lowercase so mixed-case severities are not downgraded or misranked in `SUMMARY.md` and `scripts/notify.py`, and coerces non-string `title`, `screen`, and `issues` fields in `findings.json` without crashing.

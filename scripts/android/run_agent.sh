@@ -63,6 +63,23 @@ fi
 adb emu geo fix "${GEO#*,}" "${GEO%,*}" >/dev/null 2>&1   # longitude first
 adb shell monkey -p "$APP_ID" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 adb logcat -c; sleep 5
+# map=changes: what changed since the kept map of this app, with no model. The robot maps the app
+# (scripts/android/crawl.py), scripts/map_diff.py compares it with traces/<app>/map.json, then the
+# kept traces of replay_traces, if any, replay once each below: a trace that still passes went
+# through screens that did not change. No agent is called (docs/dashboard.md, "Only what changed")
+if [ "${MAP:-none}" = changes ]; then
+  CHANGES_DIR="results/$PERSONA/changes-map"
+  PATH="$PWD/scripts/android/shim:$PATH" python3 scripts/android/crawl.py "$CHANGES_DIR" --app-id "$APP_ID" --persona "$PERSONA" || true
+  KEPT=$(python3 scripts/map_diff.py find --app-id "$APP_ID" --traces "${REPLAY_TRACES:-traces}" 2>/dev/null)
+  if [ -n "$KEPT" ]; then
+    python3 scripts/map_diff.py compare "$KEPT" "$CHANGES_DIR" || true
+  else
+    python3 scripts/map_diff.py save "$CHANGES_DIR" --app-id "$APP_ID" --out "results/$PERSONA/map.json" || true
+    echo "changes: no kept map for this app yet. This run's map is results/$PERSONA/map.json in the encrypted results: commit it as traces/<app>/map.json"
+  fi
+  REPLAY_TIMES=1   # a check of what changed, not a measure of flakiness
+  [ -n "${REPLAY_TRACES:-}" ] || { echo "Changes checked, $(find "results/$PERSONA" -type f | wc -l) files"; exit 0; }
+fi
 # Replays only (replay_traces): the traces kept in that folder for this persona are replayed on this
 # phone, several times, with no agent and no model key (scripts/replay_set.py, docs/replay.md)
 if [ -n "${REPLAY_TRACES:-}" ]; then
