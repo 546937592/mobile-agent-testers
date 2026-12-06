@@ -96,6 +96,9 @@ class ClaudePass(unittest.TestCase):
         with mock.patch.object(merge_screens.shutil, "which", return_value="claude"), \
              mock.patch.object(merge_screens.subprocess, "run", return_value=mock.Mock(stdout=answer)) as run:
             self.assertEqual(merge_screens.main([str(self.root)]), 0)
+        cmd = run.call_args.args[0]
+        self.assertEqual(cmd[cmd.index("--tools") + 1], "")
+        self.assertEqual(cmd[cmd.index("--allowedTools") + 1], "")
         sent = run.call_args.kwargs["input"]
         self.assertIn("es-ES", sent)
         self.assertNotIn(".png", sent)

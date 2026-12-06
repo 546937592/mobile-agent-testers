@@ -227,7 +227,7 @@ def group_with_claude(findings):
                         for f in findings)
     print(f"Grouping {len(findings)} reports with Claude (SUMMARY_GROUPING=1, on your Claude login)...", file=sys.stderr)
     try:
-        out = subprocess.run([exe, "-p", "--output-format", "json",
+        out = subprocess.run([exe, "-p", "--tools", "", "--allowedTools", "", "--output-format", "json",
                               "--model", os.environ.get("SUMMARY_MODEL", "sonnet")],
                              input=PROMPT.format(classes=", ".join(CLASSES), reports=reports),
                              capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600)

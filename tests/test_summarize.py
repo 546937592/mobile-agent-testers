@@ -77,9 +77,12 @@ class Summary(unittest.TestCase):
         reply = mock.Mock(stdout=json.dumps({"result": "Here:\n" + json.dumps(answer)}))
         with mock.patch.dict(os.environ, {"SUMMARY_GROUPING": "1"}), \
                 mock.patch.object(summarize.shutil, "which", return_value="/usr/bin/claude"), \
-                mock.patch.object(summarize.subprocess, "run", return_value=reply), \
+                mock.patch.object(summarize.subprocess, "run", return_value=reply) as run, \
                 contextlib.redirect_stderr(io.StringIO()):
             groups = summarize.group_with_claude(self.findings)
+        cmd = run.call_args.args[0]
+        self.assertEqual(cmd[cmd.index("--tools") + 1], "")
+        self.assertEqual(cmd[cmd.index("--allowedTools") + 1], "")
         # unknown id dropped, an id used twice kept once, unknown class emptied
         self.assertEqual(groups[0], {"title": "Send button cut", "class": "layout and text size", "ids": [1, 4]})
         self.assertEqual(groups[1], {"title": "Icon buttons with no name", "class": "", "ids": [2, 3]})
