@@ -61,7 +61,7 @@ def ask_claude(cards, model):
     exe = shutil.which("claude")
     if not exe:
         sys.exit("The claude CLI is not installed: merge the cards by hand on the map instead.")
-    out = subprocess.run([exe, "-p", "--output-format", "json", "--model", model],
+    out = subprocess.run([exe, "-p", "--tools", "", "--allowedTools", "", "--output-format", "json", "--model", model],
                          input=PROMPT.format(cards="\n".join(cards)), capture_output=True, text=True,
                          encoding="utf-8", errors="replace", timeout=600)
     answer = json.loads(out.stdout)
