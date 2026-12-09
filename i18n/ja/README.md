@@ -11,6 +11,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](../../LICENSE)
 ![iOS + Android](https://img.shields.io/badge/platforms-iOS%20%2B%20Android-blue)
 ![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-orange)
+[![Paper](https://img.shields.io/badge/paper-Explore--Compile--Replay-18181B)](https://doi.org/10.5281/zenodo.24565285)
 
 **[適用例](docs/examples.md)** · **[ダッシュボードのデモ](https://pierridotite.github.io/mobile-agent-testers/)** · **[比較](../../docs/compare.md)** · **[よくある質問](docs/faq.md)** · **[ペルソナ](../../personas.json)** · **[コントリビュート](../../CONTRIBUTING.md)**
 
@@ -104,9 +105,10 @@ Maestro や Appium はあなたが書いたテストを実行します。この�
 
 バグを見つけたテスターは、どのスクリプトも書かなかった経路をたどっています。Android の各テスターはその経路をトレースとして残し、各タップは指の下にあった要素の名前で記録されます。`-f replay_path=true` を付けると、エージェントの終了直後に同じ端末でモデルなしで経路を再生します。マップで追加したチェックでバグがテストの一部になり、バグが残っている間は再生結果が `bug`、直ると `fixed` になります（[docs/replay.md](../../docs/replay.md)）。
 
-トレースは Explore-Compile-Replay に従います。エージェントの経路を [Maestro](https://maestro.dev) のフローにコンパイルする、私が作っているオープンな形式です。今は Android のみで、ECR はまだ初期ドラフトです。
+トレースは Explore-Compile-Replay（ECR）に従います。エージェントの経路を [Maestro](https://maestro.dev) のフローにコンパイルする、私が作っているオープンな形式です。今は Android のみです。ECR には専用のリポジトリと論文があり、論文ではこれらのテスターが LocalSend で記録したトレースで計測しました。注入した回帰がグリーンで終わったことは一度もなく、文言の変更で壊れた 26 本のトレースのうち 25 本で 1 ステップだけの修復が受け入れられました。
 
-<p align="center"><a href="https://github.com/pierridotite/explore-compile-replay"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/ecr-button-dark.svg"><img src="../../assets/ecr-button-light.svg" alt="Explore-Compile-Replay：見つけたバグがそのままテストになる" width="320" height="54"></picture></a></p>
+<p align="center"><a href="https://github.com/pierridotite/explore-compile-replay"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/ecr-cta-dark.svg"><img src="../../assets/ecr-cta-light.svg" alt="GitHub で Explore-Compile-Replay を開く：すべての再生を支える仕様と論文" width="640" height="96"></picture></a><br>
+<a href="https://github.com/pierridotite/explore-compile-replay"><b>Explore-Compile-Replay を開く</b></a> · <a href="https://doi.org/10.5281/zenodo.24565285">論文を読む</a> · <a href="https://github.com/pierridotite/explore-compile-replay#paper">引用する（BibTeX）</a></p>
 
 ## 実際の実行
 
@@ -137,7 +139,7 @@ LocalSend では、46 件のバグのうち 34 件が文字サイズともアク
 
 ## スターの推移
 
-[![Star History Chart](https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date)](https://star-history.com/#pierridotite/mobile-agent-testers&Date)
+<a href="https://star-history.com/#pierridotite/mobile-agent-testers&Date"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date&theme=dark"><img src="https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date" alt="Star History Chart"></picture></a>
 
 ## クレジット
 

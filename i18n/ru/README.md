@@ -11,6 +11,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](../../LICENSE)
 ![iOS + Android](https://img.shields.io/badge/platforms-iOS%20%2B%20Android-blue)
 ![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-orange)
+[![Paper](https://img.shields.io/badge/paper-Explore--Compile--Replay-18181B)](https://doi.org/10.5281/zenodo.24565285)
 
 **[Примеры](docs/examples.md)** · **[Демо дашборда](https://pierridotite.github.io/mobile-agent-testers/)** · **[Сравнение](../../docs/compare.md)** · **[FAQ](docs/faq.md)** · **[Персоны](../../personas.json)** · **[Участие](../../CONTRIBUTING.md)**
 
@@ -99,9 +100,10 @@ gh workflow run agent-testers.yml -f source_repo=you/app -f app_id=com.you.app \
 
 Тестировщик, нашедший баг, прошёл путь, который не написал бы ни один скрипт. Каждый Android-тестировщик сохраняет этот путь как трассу, где каждый тап назван по элементу под пальцем. С `-f replay_path=true` путь воспроизводится на том же телефоне сразу после агента, без модели. Проверка, добавленная на карту, делает баг частью теста: воспроизведение говорит `bug`, пока он есть, и `fixed`, когда он исчез ([docs/replay.md](../../docs/replay.md)).
 
-Трассы следуют формату Explore-Compile-Replay — моему открытому формату, который компилирует путь агента в поток [Maestro](https://maestro.dev). Пока только Android; ECR — это ранний черновик.
+Трассы следуют формату Explore-Compile-Replay (ECR), моему открытому формату, который компилирует путь агента в поток [Maestro](https://maestro.dev). Пока только Android. У ECR есть свой репозиторий и статья, где он измерен на LocalSend на трассах, записанных этими тестировщиками: ни одна внесённая регрессия не закончилась зелёным, а ремонт в один шаг был принят для 25 из 26 трасс, сломанных переформулированным текстом.
 
-<p align="center"><a href="https://github.com/pierridotite/explore-compile-replay"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/ecr-button-dark.svg"><img src="../../assets/ecr-button-light.svg" alt="Explore-Compile-Replay: every bug becomes a test" width="320" height="54"></picture></a></p>
+<p align="center"><a href="https://github.com/pierridotite/explore-compile-replay"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/ecr-cta-dark.svg"><img src="../../assets/ecr-cta-light.svg" alt="Открыть Explore-Compile-Replay на GitHub: спецификация и статья, на которых держится каждый повтор" width="640" height="96"></picture></a><br>
+<a href="https://github.com/pierridotite/explore-compile-replay"><b>Открыть Explore-Compile-Replay</b></a> · <a href="https://doi.org/10.5281/zenodo.24565285">Читать статью</a> · <a href="https://github.com/pierridotite/explore-compile-replay#paper">Цитировать (BibTeX)</a></p>
 
 ## Реальные прогоны
 
@@ -132,7 +134,7 @@ Workflow здесь остаётся бесплатным, с открытым �
 
 ## История звёзд
 
-[![Star History Chart](https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date)](https://star-history.com/#pierridotite/mobile-agent-testers&Date)
+<a href="https://star-history.com/#pierridotite/mobile-agent-testers&Date"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date&theme=dark"><img src="https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date" alt="Star History Chart"></picture></a>
 
 ## Благодарности
 

@@ -11,6 +11,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](../../LICENSE)
 ![iOS + Android](https://img.shields.io/badge/platforms-iOS%20%2B%20Android-blue)
 ![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-orange)
+[![Paper](https://img.shields.io/badge/paper-Explore--Compile--Replay-18181B)](https://doi.org/10.5281/zenodo.24565285)
 
 **[Örnekler](docs/examples.md)** · **[Dashboard demosu](https://pierridotite.github.io/mobile-agent-testers/)** · **[Karşılaştırma](../../docs/compare.md)** · **[SSS](docs/faq.md)** · **[Personalar](../../personas.json)** · **[Katkıda bulunun](../../CONTRIBUTING.md)**
 
@@ -105,9 +106,10 @@ Kendi çalıştırmanızda: `python3 scripts/dashboard.py runs/<id>`. Kendi maki
 
 Bir hata bulan test eden, hiçbir betiğin yazmayacağı bir yol izlemiştir. Her Android test edeni bu yolu bir iz olarak saklar; her dokunuş, parmağın altındaki öğenin adıyla kaydedilir. `-f replay_path=true` ile yol, ajan biter bitmez aynı telefonda modelsiz yeniden oynatılır. Haritada eklenen bir kontrol hatayı testin parçası yapar: hata durdukça yeniden oynatma `bug`, düzeldiğinde `fixed` der ([docs/replay.md](../../docs/replay.md)).
 
-İzler, bir ajanın yolunu bir [Maestro](https://maestro.dev) akışına derleyen açık formatım Explore-Compile-Replay'i izler. Şimdilik yalnızca Android; ECR erken bir taslak.
+İzler, bir ajanın yolunu bir [Maestro](https://maestro.dev) akışına derleyen açık formatım Explore-Compile-Replay'i (ECR) izler. Şimdilik yalnızca Android. ECR'nin kendi deposu ve bir makalesi var; makale, bu test ajanlarının LocalSend'de kaydettiği izlerle ölçüm yaptı: eklenen hiçbir gerileme yeşil bitmedi ve yeniden yazılmış bir metin yüzünden bozulan 26 izden 25'i için tek adımlık bir onarım kabul edildi.
 
-<p align="center"><a href="https://github.com/pierridotite/explore-compile-replay"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/ecr-button-dark.svg"><img src="../../assets/ecr-button-light.svg" alt="Explore-Compile-Replay: her hata bir teste dönüşür" width="320" height="54"></picture></a></p>
+<p align="center"><a href="https://github.com/pierridotite/explore-compile-replay"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/ecr-cta-dark.svg"><img src="../../assets/ecr-cta-light.svg" alt="Explore-Compile-Replay'i GitHub'da aç: her yeniden oynatmanın ardındaki şartname ve makale" width="640" height="96"></picture></a><br>
+<a href="https://github.com/pierridotite/explore-compile-replay"><b>Explore-Compile-Replay'i aç</b></a> · <a href="https://doi.org/10.5281/zenodo.24565285">Makaleyi oku</a> · <a href="https://github.com/pierridotite/explore-compile-replay#paper">Atıf yap (BibTeX)</a></p>
 
 ## Gerçek çalıştırmalar
 
@@ -138,7 +140,7 @@ Bu, ekibinizin işine yarar mı? [Üç soruyu cevaplayın](https://github.com/pi
 
 ## Yıldız geçmişi
 
-[![Star History Chart](https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date)](https://star-history.com/#pierridotite/mobile-agent-testers&Date)
+<a href="https://star-history.com/#pierridotite/mobile-agent-testers&Date"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date&theme=dark"><img src="https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date" alt="Star History Chart"></picture></a>
 
 ## Teşekkürler
 

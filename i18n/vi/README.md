@@ -11,6 +11,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](../../LICENSE)
 ![iOS + Android](https://img.shields.io/badge/platforms-iOS%20%2B%20Android-blue)
 ![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-orange)
+[![Paper](https://img.shields.io/badge/paper-Explore--Compile--Replay-18181B)](https://doi.org/10.5281/zenodo.24565285)
 
 **[Ví dụ](docs/examples.md)** · **[Demo dashboard](https://pierridotite.github.io/mobile-agent-testers/)** · **[So sánh](../../docs/compare.md)** · **[FAQ](docs/faq.md)** · **[Personas](../../personas.json)** · **[Đóng góp](../../CONTRIBUTING.md)**
 
@@ -105,9 +106,10 @@ Trên lần chạy của bạn: `python3 scripts/dashboard.py runs/<id>`. Nó ch
 
 Tester tìm ra lỗi đã đi một đường mà không script nào viết ra. Mỗi tester Android giữ đường đi đó dưới dạng một trace, mỗi lần chạm được đặt tên theo phần tử nằm dưới ngón tay. Với `-f replay_path=true`, đường đi được phát lại trên cùng điện thoại ngay sau agent, không cần mô hình. Một phép kiểm tra thêm trên bản đồ đưa lỗi vào bài test: lần phát lại báo `bug` khi lỗi còn đó và `fixed` khi nó đã hết ([docs/replay.md](../../docs/replay.md)).
 
-Các trace theo Explore-Compile-Replay, định dạng mở của tôi, biên dịch đường đi của agent thành một flow [Maestro](https://maestro.dev). Hiện chỉ có Android; ECR mới là bản nháp đầu tiên.
+Các trace theo Explore-Compile-Replay (ECR), định dạng mở của tôi, biên dịch đường đi của agent thành một flow [Maestro](https://maestro.dev). Hiện chỉ có Android. ECR có kho mã riêng và một bài báo, được đo trên LocalSend bằng các trace do chính những tester này ghi lại: không có hồi quy được cài vào nào kết thúc màu xanh, và một lần sửa chỉ một bước được chấp nhận cho 25 trong 26 trace bị hỏng do một đoạn văn bản được viết lại.
 
-<p align="center"><a href="https://github.com/pierridotite/explore-compile-replay"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/ecr-button-dark.svg"><img src="../../assets/ecr-button-light.svg" alt="Explore-Compile-Replay: mỗi lỗi trở thành một bài test" width="320" height="54"></picture></a></p>
+<p align="center"><a href="https://github.com/pierridotite/explore-compile-replay"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/ecr-cta-dark.svg"><img src="../../assets/ecr-cta-light.svg" alt="Mở Explore-Compile-Replay trên GitHub: đặc tả và bài báo đứng sau mỗi lần phát lại" width="640" height="96"></picture></a><br>
+<a href="https://github.com/pierridotite/explore-compile-replay"><b>Mở Explore-Compile-Replay</b></a> · <a href="https://doi.org/10.5281/zenodo.24565285">Đọc bài báo</a> · <a href="https://github.com/pierridotite/explore-compile-replay#paper">Trích dẫn (BibTeX)</a></p>
 
 ## Các lần chạy thật
 
@@ -138,7 +140,7 @@ Workflow ở đây vẫn miễn phí, mã nguồn mở và đầy đủ. Tôi đ
 
 ## Lịch sử star
 
-[![Star History Chart](https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date)](https://star-history.com/#pierridotite/mobile-agent-testers&Date)
+<a href="https://star-history.com/#pierridotite/mobile-agent-testers&Date"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date&theme=dark"><img src="https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date" alt="Star History Chart"></picture></a>
 
 ## Ghi công
 

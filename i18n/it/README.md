@@ -11,6 +11,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](../../LICENSE)
 ![iOS + Android](https://img.shields.io/badge/platforms-iOS%20%2B%20Android-blue)
 ![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-orange)
+[![Paper](https://img.shields.io/badge/paper-Explore--Compile--Replay-18181B)](https://doi.org/10.5281/zenodo.24565285)
 
 **[Esempi](docs/examples.md)** · **[Demo del dashboard](https://pierridotite.github.io/mobile-agent-testers/)** · **[Confronto](../../docs/compare.md)** · **[FAQ](docs/faq.md)** · **[Personas](../../personas.json)** · **[Contribuire](../../CONTRIBUTING.md)**
 
@@ -99,9 +100,10 @@ Sulla tua run: `python3 scripts/dashboard.py runs/<id>`. Gira sul tuo computer e
 
 Un tester che trova un bug ha percorso una strada che nessuno script avrebbe scritto. Ogni tester Android conserva quel percorso come trace, con ogni tocco nominato in base all'elemento sotto il dito. Con `-f replay_path=true`, il percorso viene riprodotto sullo stesso telefono subito dopo l'agente, senza modello. Un controllo aggiunto sulla mappa rende il bug parte del test: il replay dice `bug` finché è presente e `fixed` quando sparisce ([docs/replay.md](../../docs/replay.md)).
 
-Le trace seguono Explore-Compile-Replay, il mio formato aperto che compila il percorso di un agente in un flow [Maestro](https://maestro.dev). Solo Android per ora; ECR è una bozza iniziale.
+Le trace seguono Explore-Compile-Replay (ECR), il mio formato aperto che compila il percorso di un agente in un flow [Maestro](https://maestro.dev). Solo Android per ora. ECR ha un suo repository e un articolo, misurato su LocalSend con trace registrate da questi tester: nessuna regressione inserita è finita in verde, e una riparazione di un solo passo è stata accettata per 25 delle 26 trace rotte da un testo riformulato.
 
-<p align="center"><a href="https://github.com/pierridotite/explore-compile-replay"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/ecr-button-dark.svg"><img src="../../assets/ecr-button-light.svg" alt="Explore-Compile-Replay: ogni bug diventa un test" width="320" height="54"></picture></a></p>
+<p align="center"><a href="https://github.com/pierridotite/explore-compile-replay"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/ecr-cta-dark.svg"><img src="../../assets/ecr-cta-light.svg" alt="Apri Explore-Compile-Replay su GitHub: la specifica e l'articolo dietro ogni replay" width="640" height="96"></picture></a><br>
+<a href="https://github.com/pierridotite/explore-compile-replay"><b>Apri Explore-Compile-Replay</b></a> · <a href="https://doi.org/10.5281/zenodo.24565285">Leggi l'articolo</a> · <a href="https://github.com/pierridotite/explore-compile-replay#paper">Citalo (BibTeX)</a></p>
 
 ## Run reali
 
@@ -132,7 +134,7 @@ Aiuterebbe il tuo team? [Rispondi a tre domande](https://github.com/pierridotite
 
 ## Storico delle stelle
 
-[![Star History Chart](https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date)](https://star-history.com/#pierridotite/mobile-agent-testers&Date)
+<a href="https://star-history.com/#pierridotite/mobile-agent-testers&Date"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date&theme=dark"><img src="https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date" alt="Star History Chart"></picture></a>
 
 ## Ringraziamenti
 

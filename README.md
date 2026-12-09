@@ -11,6 +11,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 ![iOS + Android](https://img.shields.io/badge/platforms-iOS%20%2B%20Android-blue)
 ![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-orange)
+[![Paper](https://img.shields.io/badge/paper-Explore--Compile--Replay-18181B)](https://doi.org/10.5281/zenodo.24565285)
 
 **[Examples](docs/examples.md)** · **[Dashboard demo](https://pierridotite.github.io/mobile-agent-testers/)** · **[Compare](docs/compare.md)** · **[FAQ](docs/faq.md)** · **[Personas](personas.json)** · **[Contributing](CONTRIBUTING.md)**
 
@@ -96,9 +97,10 @@ On your own run: `python3 scripts/dashboard.py runs/<id>`. It runs on your machi
 
 A tester that finds a bug took a path no script would have written. Each Android tester keeps that path as a trace, with each tap named after the element under the finger. With `-f replay_path=true`, the path replays on the same phone right after the agent, with no model. A check added on the map makes the bug part of the test: the replay says `bug` while it is there and `fixed` once it is gone ([docs/replay.md](docs/replay.md)).
 
-The traces follow Explore-Compile-Replay, my open format that compiles an agent's path into a [Maestro](https://maestro.dev) flow. Android only for now; ECR is an early draft.
+The traces follow Explore-Compile-Replay (ECR), my open format that compiles an agent's path into a [Maestro](https://maestro.dev) flow. Android only for now. ECR has its own repository and a paper, measured on LocalSend with traces these testers recorded: no injected regression ended green, and a one-step repair was accepted for 25 of the 26 traces broken by a reworded text.
 
-<p align="center"><a href="https://github.com/pierridotite/explore-compile-replay"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/ecr-button-dark.svg"><img src="assets/ecr-button-light.svg" alt="Explore-Compile-Replay: every bug becomes a test" width="320" height="54"></picture></a></p>
+<p align="center"><a href="https://github.com/pierridotite/explore-compile-replay"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/ecr-cta-dark.svg"><img src="assets/ecr-cta-light.svg" alt="Open Explore-Compile-Replay on GitHub: the spec and the paper behind every replay" width="640" height="96"></picture></a><br>
+<a href="https://github.com/pierridotite/explore-compile-replay"><b>Open Explore-Compile-Replay</b></a> · <a href="https://doi.org/10.5281/zenodo.24565285">Read the paper</a> · <a href="https://github.com/pierridotite/explore-compile-replay#paper">Cite it (BibTeX)</a></p>
 
 ## Real runs
 
@@ -129,7 +131,7 @@ Would that help your team? [Answer three questions](https://github.com/pierridot
 
 ## Star history
 
-[![Star History Chart](https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date)](https://star-history.com/#pierridotite/mobile-agent-testers&Date)
+<a href="https://star-history.com/#pierridotite/mobile-agent-testers&Date"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date&theme=dark"><img src="https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date" alt="Star History Chart"></picture></a>
 
 ## Credits
 

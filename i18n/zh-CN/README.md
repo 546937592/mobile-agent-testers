@@ -11,6 +11,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](../../LICENSE)
 ![iOS + Android](https://img.shields.io/badge/platforms-iOS%20%2B%20Android-blue)
 ![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-orange)
+[![Paper](https://img.shields.io/badge/paper-Explore--Compile--Replay-18181B)](https://doi.org/10.5281/zenodo.24565285)
 
 **[应用实例](docs/examples.md)** · **[仪表盘演示](https://pierridotite.github.io/mobile-agent-testers/)** · **[对比](../../docs/compare.md)** · **[常见问题](docs/faq.md)** · **[角色](../../personas.json)** · **[参与贡献](../../CONTRIBUTING.md)**
 
@@ -103,9 +104,10 @@ Maestro、Appium 运行你写好的测试。这些智能体寻找没人想到要
 
 发现 bug 的测试者走过的路径，是任何脚本都不会写出来的。每个 Android 测试者都会把这条路径保存为一条轨迹，每次点击都以手指下的元素命名。加上 `-f replay_path=true`，智能体结束后会立即在同一部手机上无模型重放这条路径。在地图上添加的检查会让这个 bug 成为测试的一部分：bug 还在时重放显示 `bug`，修复后显示 `fixed`（[docs/replay.md](../../docs/replay.md)）。
 
-轨迹遵循 Explore-Compile-Replay，这是我做的开放格式，把智能体的路径编译成 [Maestro](https://maestro.dev) 流程。目前仅支持 Android；ECR 还是早期草稿。
+轨迹遵循 Explore-Compile-Replay（ECR），这是我做的开放格式，把智能体的路径编译成 [Maestro](https://maestro.dev) 流程。目前仅支持 Android。ECR 有自己的仓库和一篇论文，论文用这些测试员在 LocalSend 上录下的轨迹做了测量：没有任何注入的回归以通过告终；在 26 份因文案改写而中断的轨迹中，有 25 份接受了只改一步的修复。
 
-<p align="center"><a href="https://github.com/pierridotite/explore-compile-replay"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/ecr-button-dark.svg"><img src="../../assets/ecr-button-light.svg" alt="Explore-Compile-Replay：每个 bug 都变成一个测试" width="320" height="54"></picture></a></p>
+<p align="center"><a href="https://github.com/pierridotite/explore-compile-replay"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/ecr-cta-dark.svg"><img src="../../assets/ecr-cta-light.svg" alt="在 GitHub 上打开 Explore-Compile-Replay：每次回放背后的规范和论文" width="640" height="96"></picture></a><br>
+<a href="https://github.com/pierridotite/explore-compile-replay"><b>打开 Explore-Compile-Replay</b></a> · <a href="https://doi.org/10.5281/zenodo.24565285">阅读论文</a> · <a href="https://github.com/pierridotite/explore-compile-replay#paper">引用（BibTeX）</a></p>
 
 ## 真实运行
 
@@ -136,7 +138,7 @@ Maestro、Appium 运行你写好的测试。这些智能体寻找没人想到要
 
 ## Star 历史
 
-[![Star History Chart](https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date)](https://star-history.com/#pierridotite/mobile-agent-testers&Date)
+<a href="https://star-history.com/#pierridotite/mobile-agent-testers&Date"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date&theme=dark"><img src="https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date" alt="Star History Chart"></picture></a>
 
 ## 致谢
 

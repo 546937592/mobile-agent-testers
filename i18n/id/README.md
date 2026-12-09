@@ -11,6 +11,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](../../LICENSE)
 ![iOS + Android](https://img.shields.io/badge/platforms-iOS%20%2B%20Android-blue)
 ![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-orange)
+[![Paper](https://img.shields.io/badge/paper-Explore--Compile--Replay-18181B)](https://doi.org/10.5281/zenodo.24565285)
 
 **[Contoh](docs/examples.md)** · **[Demo dashboard](https://pierridotite.github.io/mobile-agent-testers/)** · **[Perbandingan](../../docs/compare.md)** · **[FAQ](docs/faq.md)** · **[Persona](../../personas.json)** · **[Berkontribusi](../../CONTRIBUTING.md)**
 
@@ -100,9 +101,10 @@ Pada sesi Anda sendiri: `python3 scripts/dashboard.py runs/<id>`. Berjalan di ko
 
 Penguji yang menemukan bug telah menempuh jalur yang tidak akan pernah ditulis oleh skrip mana pun. Setiap penguji Android menyimpan jalur itu sebagai trace, dengan setiap ketukan dinamai sesuai elemen di bawah jari. Dengan `-f replay_path=true`, jalur tersebut diputar ulang di ponsel yang sama tepat setelah agen, tanpa model. Sebuah pemeriksaan yang ditambahkan pada peta menjadikan bug tersebut bagian dari tes: replay mengatakan `bug` selama bug itu masih ada, dan `fixed` setelah hilang ([docs/replay.md](../../docs/replay.md)).
 
-Trace-trace ini mengikuti Explore-Compile-Replay, format terbuka saya yang mengompilasi jalur seorang agen menjadi sebuah flow [Maestro](https://maestro.dev). Baru Android untuk saat ini; ECR masih draf awal.
+Trace-trace ini mengikuti Explore-Compile-Replay (ECR), format terbuka saya yang mengompilasi jalur seorang agen menjadi sebuah flow [Maestro](https://maestro.dev). Baru Android untuk saat ini. ECR punya repositori sendiri dan sebuah paper, yang diukur di LocalSend dengan trace yang direkam para tester ini: tidak ada regresi sisipan yang berakhir hijau, dan perbaikan satu langkah diterima untuk 25 dari 26 trace yang rusak karena teks yang diubah kata-katanya.
 
-<p align="center"><a href="https://github.com/pierridotite/explore-compile-replay"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/ecr-button-dark.svg"><img src="../../assets/ecr-button-light.svg" alt="Explore-Compile-Replay: every bug becomes a test" width="320" height="54"></picture></a></p>
+<p align="center"><a href="https://github.com/pierridotite/explore-compile-replay"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/ecr-cta-dark.svg"><img src="../../assets/ecr-cta-light.svg" alt="Buka Explore-Compile-Replay di GitHub: spesifikasi dan paper di balik setiap replay" width="640" height="96"></picture></a><br>
+<a href="https://github.com/pierridotite/explore-compile-replay"><b>Buka Explore-Compile-Replay</b></a> · <a href="https://doi.org/10.5281/zenodo.24565285">Baca paper-nya</a> · <a href="https://github.com/pierridotite/explore-compile-replay#paper">Kutip (BibTeX)</a></p>
 
 ## Sesi nyata
 
@@ -133,7 +135,7 @@ Apakah ini akan membantu tim Anda? [Jawab tiga pertanyaan](https://github.com/pi
 
 ## Riwayat bintang
 
-[![Star History Chart](https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date)](https://star-history.com/#pierridotite/mobile-agent-testers&Date)
+<a href="https://star-history.com/#pierridotite/mobile-agent-testers&Date"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date&theme=dark"><img src="https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date" alt="Star History Chart"></picture></a>
 
 ## Kredit
 

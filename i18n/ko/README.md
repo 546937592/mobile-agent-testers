@@ -11,6 +11,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](../../LICENSE)
 ![iOS + Android](https://img.shields.io/badge/platforms-iOS%20%2B%20Android-blue)
 ![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-orange)
+[![Paper](https://img.shields.io/badge/paper-Explore--Compile--Replay-18181B)](https://doi.org/10.5281/zenodo.24565285)
 
 **[예시](../../docs/examples.md)** · **[대시보드 데모](https://pierridotite.github.io/mobile-agent-testers/)** · **[비교](../../docs/compare.md)** · **[FAQ](../../docs/faq.md)** · **[페르소나](../../personas.json)** · **[기여하기](../../CONTRIBUTING.md)**
 
@@ -94,9 +95,10 @@ Claude Haiku부터 OpenRouter, DeepSeek, Kimi, GLM, MiniMax, Qwen까지 Anthropi
 
 버그를 발견한 테스터는 어떤 스크립트도 작성하지 않았을 경로를 지나갔습니다. 각 Android 테스터는 그 경로를 트레이스로 저장하며, 각 탭은 손가락 아래 요소의 이름을 따서 명명됩니다. `-f replay_path=true`를 사용하면 에이전트 직후 같은 휴대폰에서 모델 없이 경로가 재생됩니다. 지도에 추가한 체크는 버그를 테스트의 일부로 만듭니다: 버그가 있는 동안 재생은 `bug`를, 사라지면 `fixed`를 표시합니다([docs/replay.md](../../docs/replay.md)).
 
-트레이스는 에이전트의 경로를 [Maestro](https://maestro.dev) 플로로 컴파일하는 제 오픈 형식인 Explore-Compile-Replay를 따릅니다. 현재 Android만 지원하며 ECR은 초기 초안입니다.
+트레이스는 에이전트의 경로를 [Maestro](https://maestro.dev) 플로로 컴파일하는 제 오픈 형식인 Explore-Compile-Replay(ECR)를 따릅니다. 현재 Android만 지원합니다. ECR에는 별도의 저장소와 논문이 있으며, 논문은 이 테스터들이 LocalSend에서 기록한 트레이스로 측정했습니다. 주입한 회귀 중 초록색으로 끝난 것은 없었고, 문구가 바뀌어 깨진 26개 트레이스 중 25개에서 한 단계 수리가 승인되었습니다.
 
-<p align="center"><a href="https://github.com/pierridotite/explore-compile-replay"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/ecr-button-dark.svg"><img src="../../assets/ecr-button-light.svg" alt="Explore-Compile-Replay: 모든 버그가 테스트가 됩니다" width="320" height="54"></picture></a></p>
+<p align="center"><a href="https://github.com/pierridotite/explore-compile-replay"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/ecr-cta-dark.svg"><img src="../../assets/ecr-cta-light.svg" alt="GitHub에서 Explore-Compile-Replay 열기: 모든 재생 뒤에 있는 사양과 논문" width="640" height="96"></picture></a><br>
+<a href="https://github.com/pierridotite/explore-compile-replay"><b>Explore-Compile-Replay 열기</b></a> · <a href="https://doi.org/10.5281/zenodo.24565285">논문 읽기</a> · <a href="https://github.com/pierridotite/explore-compile-replay#paper">인용하기 (BibTeX)</a></p>
 
 ## 실제 실행
 
@@ -127,7 +129,7 @@ LocalSend의 버그 46개 중 34개는 글자 크기나 접근성과 무관했�
 
 ## 스타 기록
 
-[![Star History Chart](https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date)](https://star-history.com/#pierridotite/mobile-agent-testers&Date)
+<a href="https://star-history.com/#pierridotite/mobile-agent-testers&Date"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date&theme=dark"><img src="https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date" alt="Star History Chart"></picture></a>
 
 ## 크레딧
 

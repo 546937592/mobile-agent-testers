@@ -11,6 +11,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](../../LICENSE)
 ![iOS + Android](https://img.shields.io/badge/platforms-iOS%20%2B%20Android-blue)
 ![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-orange)
+[![Paper](https://img.shields.io/badge/paper-Explore--Compile--Replay-18181B)](https://doi.org/10.5281/zenodo.24565285)
 
 **[उदाहरण](../../docs/examples.md)** · **[डैशबोर्ड डेमो](https://pierridotite.github.io/mobile-agent-testers/)** · **[तुलना](../../docs/compare.md)** · **[अक्सर पूछे जाने वाले सवाल](../../docs/faq.md)** · **[personas](../../personas.json)** · **[योगदान](../../CONTRIBUTING.md)**
 
@@ -98,9 +99,10 @@ gh workflow run agent-testers.yml -f source_repo=you/app -f app_id=com.you.app \
 
 बग पाने वाला टेस्टर ऐसा रास्ता ले गया जो कोई स्क्रिप्ट नहीं लिखती। हर Android टेस्टर वह रास्ता trace के रूप में सँभालता है, हर टैप का नाम उस एलिमेंट पर रखा जो उँगली के नीचे था। `-f replay_path=true` देने पर वही रास्ता एजेंट के तुरंत बाद उसी फ़ोन पर बिना मॉडल दोहराया जाता है। नक्शे पर जोड़ा गया check उस बग को टेस्ट का हिस्सा बना देता है: replay जब तक बग है तब तक `bug` कहता है और ठीक होने पर `fixed` ([docs/replay.md](../../docs/replay.md))।
 
-traces Explore-Compile-Replay का पालन करते हैं, मेरा खुला फ़ॉर्मैट जो एजेंट के रास्ते को [Maestro](https://maestro.dev) flow में बदलता है। अभी सिर्फ़ Android; ECR का शुरुआती draft है।
+traces Explore-Compile-Replay (ECR) का पालन करते हैं, मेरा खुला फ़ॉर्मैट जो एजेंट के रास्ते को [Maestro](https://maestro.dev) flow में बदलता है। अभी सिर्फ़ Android। ECR की अपनी repository और एक paper है, जिसे इन्हीं testers के LocalSend पर रिकॉर्ड किए traces पर मापा गया: डाली गई कोई भी regression हरे पर ख़त्म नहीं हुई, और बदले हुए टेक्स्ट से टूटे 26 में से 25 traces के लिए एक-कदम की repair स्वीकार हुई।
 
-<p align="center"><a href="https://github.com/pierridotite/explore-compile-replay"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/ecr-button-dark.svg"><img src="../../assets/ecr-button-light.svg" alt="Explore-Compile-Replay: हर बग एक टेस्ट बनता है" width="320" height="54"></picture></a></p>
+<p align="center"><a href="https://github.com/pierridotite/explore-compile-replay"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/ecr-cta-dark.svg"><img src="../../assets/ecr-cta-light.svg" alt="GitHub पर Explore-Compile-Replay खोलें: हर replay के पीछे का spec और paper" width="640" height="96"></picture></a><br>
+<a href="https://github.com/pierridotite/explore-compile-replay"><b>Explore-Compile-Replay खोलें</b></a> · <a href="https://doi.org/10.5281/zenodo.24565285">paper पढ़ें</a> · <a href="https://github.com/pierridotite/explore-compile-replay#paper">cite करें (BibTeX)</a></p>
 
 ## असली रन
 
@@ -131,7 +133,7 @@ LocalSend के 46 में से 34 बगों का टेक्स्�
 
 ## Star history
 
-[![Star History Chart](https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date)](https://star-history.com/#pierridotite/mobile-agent-testers&Date)
+<a href="https://star-history.com/#pierridotite/mobile-agent-testers&Date"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date&theme=dark"><img src="https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date" alt="Star History Chart"></picture></a>
 
 ## आभार
 

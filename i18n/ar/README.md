@@ -11,6 +11,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](../../LICENSE)
 ![iOS + Android](https://img.shields.io/badge/platforms-iOS%20%2B%20Android-blue)
 ![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-orange)
+[![Paper](https://img.shields.io/badge/paper-Explore--Compile--Replay-18181B)](https://doi.org/10.5281/zenodo.24565285)
 
 **[أمثلة](docs/examples.md)** · **[عرض تجريبي للوحة التحكم](https://pierridotite.github.io/mobile-agent-testers/)** · **[مقارنة](../../docs/compare.md)** · **[الأسئلة الشائعة](docs/faq.md)** · **[الشخصيات](../../personas.json)** · **[المساهمة](../../CONTRIBUTING.md)**
 
@@ -98,9 +99,10 @@ gh workflow run agent-testers.yml -f source_repo=you/app -f app_id=com.you.app \
 
 المختبِر الذي يجد خطأً سلك مسارًا ما كان لأي سكربت أن يكتبه. يحتفظ كل مختبِر على Android بهذا المسار في أثر (trace)، وتُسمّى كل نقرة باسم العنصر الذي تحت الإصبع. ومع ‎`-f replay_path=true`‎ يُعاد تشغيل المسار على الهاتف نفسه بعد الوكيل مباشرة، بلا نموذج. والفحص المضاف على الخريطة يجعل الخطأ جزءًا من الاختبار: تقول الإعادة ‎`bug`‎ ما دام موجودًا و‎`fixed`‎ حين يزول ([docs/replay.md](../../docs/replay.md)).
 
-تتبع الآثار صيغة Explore-Compile-Replay، وهي صيغتي المفتوحة التي تحوّل مسار الوكيل إلى تدفّق [Maestro](https://maestro.dev). على Android فقط حاليًا؛ وECR مسودة أولى.
+تتبع الآثار صيغة Explore-Compile-Replay (ECR)، وهي صيغتي المفتوحة التي تحوّل مسار الوكيل إلى تدفّق [Maestro](https://maestro.dev). على Android فقط حاليًا. لـECR مستودعه الخاص وورقة بحثية قاست أداءه على LocalSend بآثار سجّلها هؤلاء المختبرون: لم ينتهِ أي تراجع مُدخَل باللون الأخضر، وقُبل إصلاح من خطوة واحدة لـ25 من أصل 26 أثرًا تعطّلت بسبب نص أُعيدت صياغته.
 
-<p align="center"><a href="https://github.com/pierridotite/explore-compile-replay"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/ecr-button-dark.svg"><img src="../../assets/ecr-button-light.svg" alt="Explore-Compile-Replay: كل خطأ يصبح اختبارًا" width="320" height="54"></picture></a></p>
+<p align="center"><a href="https://github.com/pierridotite/explore-compile-replay"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/ecr-cta-dark.svg"><img src="../../assets/ecr-cta-light.svg" alt="افتح Explore-Compile-Replay على GitHub: المواصفة والورقة البحثية وراء كل إعادة تشغيل" width="640" height="96"></picture></a><br>
+<a href="https://github.com/pierridotite/explore-compile-replay"><b>افتح Explore-Compile-Replay</b></a> · <a href="https://doi.org/10.5281/zenodo.24565285">اقرأ الورقة</a> · <a href="https://github.com/pierridotite/explore-compile-replay#paper">استشهد بها (BibTeX)</a></p>
 
 ## تشغيلات حقيقية
 
@@ -131,7 +133,7 @@ gh workflow run agent-testers.yml -f source_repo=you/app -f app_id=com.you.app \
 
 ## تاريخ النجوم
 
-[![Star History Chart](https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date)](https://star-history.com/#pierridotite/mobile-agent-testers&Date)
+<a href="https://star-history.com/#pierridotite/mobile-agent-testers&Date"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date&theme=dark"><img src="https://api.star-history.com/svg?repos=pierridotite/mobile-agent-testers&type=Date" alt="Star History Chart"></picture></a>
 
 ## شكر وتقدير
 
