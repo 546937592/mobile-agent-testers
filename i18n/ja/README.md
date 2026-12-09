@@ -107,8 +107,8 @@ Maestro や Appium はあなたが書いたテストを実行します。この�
 
 トレースは Explore-Compile-Replay（ECR）に従います。エージェントの経路を [Maestro](https://maestro.dev) のフローにコンパイルする、私が作っているオープンな形式です。今は Android のみです。ECR には専用のリポジトリと論文があり、論文ではこれらのテスターが LocalSend で記録したトレースで計測しました。注入した回帰がグリーンで終わったことは一度もなく、文言の変更で壊れた 26 本のトレースのうち 25 本で 1 ステップだけの修復が受け入れられました。
 
-<p align="center"><a href="https://github.com/pierridotite/explore-compile-replay"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/ecr-cta-dark.svg"><img src="../../assets/ecr-cta-light.svg" alt="GitHub で Explore-Compile-Replay を開く：すべての再生を支える仕様と論文" width="640" height="96"></picture></a><br>
-<a href="https://github.com/pierridotite/explore-compile-replay"><b>Explore-Compile-Replay を開く</b></a> · <a href="https://doi.org/10.5281/zenodo.24565285">論文を読む</a> · <a href="https://github.com/pierridotite/explore-compile-replay#paper">引用する（BibTeX）</a></p>
+<p align="center"><a href="https://github.com/pierridotite/explore-compile-replay"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/ecr-cta-dark.svg"><img src="../../assets/ecr-cta-light.svg" alt="GitHub で Explore-Compile-Replay を開く：すべての再生を支える仕様と論文" width="284" height="44"></picture></a><br>
+<sub><a href="https://doi.org/10.5281/zenodo.24565285">論文を読む</a> · <a href="https://github.com/pierridotite/explore-compile-replay#paper">引用する（BibTeX）</a></sub></p>
 
 ## 実際の実行
 

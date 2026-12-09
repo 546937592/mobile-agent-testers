@@ -102,8 +102,8 @@ Un tester che trova un bug ha percorso una strada che nessuno script avrebbe scr
 
 Le trace seguono Explore-Compile-Replay (ECR), il mio formato aperto che compila il percorso di un agente in un flow [Maestro](https://maestro.dev). Solo Android per ora. ECR ha un suo repository e un articolo, misurato su LocalSend con trace registrate da questi tester: nessuna regressione inserita è finita in verde, e una riparazione di un solo passo è stata accettata per 25 delle 26 trace rotte da un testo riformulato.
 
-<p align="center"><a href="https://github.com/pierridotite/explore-compile-replay"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/ecr-cta-dark.svg"><img src="../../assets/ecr-cta-light.svg" alt="Apri Explore-Compile-Replay su GitHub: la specifica e l'articolo dietro ogni replay" width="640" height="96"></picture></a><br>
-<a href="https://github.com/pierridotite/explore-compile-replay"><b>Apri Explore-Compile-Replay</b></a> · <a href="https://doi.org/10.5281/zenodo.24565285">Leggi l'articolo</a> · <a href="https://github.com/pierridotite/explore-compile-replay#paper">Citalo (BibTeX)</a></p>
+<p align="center"><a href="https://github.com/pierridotite/explore-compile-replay"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/ecr-cta-dark.svg"><img src="../../assets/ecr-cta-light.svg" alt="Apri Explore-Compile-Replay su GitHub: la specifica e l'articolo dietro ogni replay" width="284" height="44"></picture></a><br>
+<sub><a href="https://doi.org/10.5281/zenodo.24565285">Leggi l'articolo</a> · <a href="https://github.com/pierridotite/explore-compile-replay#paper">Citalo (BibTeX)</a></sub></p>
 
 ## Run reali
 

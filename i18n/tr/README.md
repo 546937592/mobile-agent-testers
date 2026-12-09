@@ -108,8 +108,8 @@ Bir hata bulan test eden, hiçbir betiğin yazmayacağı bir yol izlemiştir. He
 
 İzler, bir ajanın yolunu bir [Maestro](https://maestro.dev) akışına derleyen açık formatım Explore-Compile-Replay'i (ECR) izler. Şimdilik yalnızca Android. ECR'nin kendi deposu ve bir makalesi var; makale, bu test ajanlarının LocalSend'de kaydettiği izlerle ölçüm yaptı: eklenen hiçbir gerileme yeşil bitmedi ve yeniden yazılmış bir metin yüzünden bozulan 26 izden 25'i için tek adımlık bir onarım kabul edildi.
 
-<p align="center"><a href="https://github.com/pierridotite/explore-compile-replay"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/ecr-cta-dark.svg"><img src="../../assets/ecr-cta-light.svg" alt="Explore-Compile-Replay'i GitHub'da aç: her yeniden oynatmanın ardındaki şartname ve makale" width="640" height="96"></picture></a><br>
-<a href="https://github.com/pierridotite/explore-compile-replay"><b>Explore-Compile-Replay'i aç</b></a> · <a href="https://doi.org/10.5281/zenodo.24565285">Makaleyi oku</a> · <a href="https://github.com/pierridotite/explore-compile-replay#paper">Atıf yap (BibTeX)</a></p>
+<p align="center"><a href="https://github.com/pierridotite/explore-compile-replay"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/ecr-cta-dark.svg"><img src="../../assets/ecr-cta-light.svg" alt="Explore-Compile-Replay'i GitHub'da aç: her yeniden oynatmanın ardındaki şartname ve makale" width="284" height="44"></picture></a><br>
+<sub><a href="https://doi.org/10.5281/zenodo.24565285">Makaleyi oku</a> · <a href="https://github.com/pierridotite/explore-compile-replay#paper">Atıf yap (BibTeX)</a></sub></p>
 
 ## Gerçek çalıştırmalar
 
