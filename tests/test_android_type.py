@@ -25,6 +25,12 @@ exit 1
 """
 
 
+def _write_lf(path, text):
+    # Path.write_text(newline=) needs Python 3.10; CI also runs 3.9.
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+
+
 class AndroidType(unittest.TestCase):
     def run_type(self, text, action_log=None):
         work = Path(tempfile.mkdtemp())
@@ -32,7 +38,7 @@ class AndroidType(unittest.TestCase):
         device_bin = work / "device_bin"
         host_bin.mkdir()
         device_bin.mkdir()
-        (host_bin / "adb").write_text(FAKE_ADB, encoding="utf-8", newline="\n")
+        _write_lf(host_bin / "adb", FAKE_ADB)
         (host_bin / "adb").chmod(0o755)
         fake_input = (
             f"#!{sys.executable}\n"
@@ -40,7 +46,7 @@ class AndroidType(unittest.TestCase):
             "with open(os.environ['FAKE_INPUT_LOG'], 'a', encoding='utf-8') as f:\n"
             "    f.write(json.dumps(sys.argv[1:]) + '\\n')\n"
         )
-        (device_bin / "input").write_text(fake_input, encoding="utf-8", newline="\n")
+        _write_lf(device_bin / "input", fake_input)
         (device_bin / "input").chmod(0o755)
         input_log = work / "input.log"
         input_log.write_text("", encoding="utf-8")
