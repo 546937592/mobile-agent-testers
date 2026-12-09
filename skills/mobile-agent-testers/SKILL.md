@@ -26,25 +26,26 @@ Template and full docs: https://github.com/pierridotite/mobile-agent-testers
 - Logs of a public repo are public. The template encrypts build logs, apps,
   screenshots and reports. Never add a step that prints them.
 
-## 2. Create the testers repo
+## 2. The user creates the testers repo
 
-Ask where the testers should live, then:
+This plugin does not download or run the template's code. The user creates
+the testers repo themselves, in their own terminal, by following the
+"Quick start" of the template README:
+https://github.com/pierridotite/mobile-agent-testers#quick-start
 
-```bash
-gh repo create <name> --public --template pierridotite/mobile-agent-testers --clone
-cd <name> && ./setup.sh
-```
-
-The user runs `setup.sh` in their own terminal, not through you. It creates
-the results key pair, configures the repo and pushes the public key. It asks
-the user directly, in that terminal, for the Claude sign-in it needs.
+Ask where the testers should live and whether the repo can be public (see the
+rules above), point them to that section, and wait until they say the repo
+exists and its `setup.sh` (or `setup.ps1` on Windows) has finished. That
+script creates the results key pair, configures the repo, pushes the public
+key and asks them directly, in that terminal, for the Claude sign-in it needs.
+Then work in their clone of the testers repo.
 
 Credentials rule: you never read, print, store or ask for any credential or
 private key. Never open files under `~/.mobile-agent-testers/`. If the user
 pastes a credential into the chat, do not reuse it: tell them to revoke it and to
 type the new one into the terminal prompt.
 
-Offer the demo first (`gh workflow run agent-testers.yml`): it tests the
+Once it is set up, offer the demo first (`gh workflow run agent-testers.yml`): it tests the
 bundled Tiny Todo app, which has 11 deliberate bugs listed in
 `demo-app/BUGS.md`, so the user can see what the agents catch.
 
