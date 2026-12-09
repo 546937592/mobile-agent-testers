@@ -107,7 +107,7 @@ Un tester que encuentra un bug siguió un recorrido que ningún script habría e
 
 Las trazas siguen Explore-Compile-Replay (ECR), mi formato abierto que compila el recorrido de un agente en un flujo de [Maestro](https://maestro.dev). Solo Android por ahora. ECR tiene su propio repositorio y un artículo, medido en LocalSend con trazas grabadas por estos testers: ninguna regresión inyectada terminó en verde, y se aceptó una reparación de un solo paso para 25 de las 26 trazas rotas por un texto reformulado.
 
-<p align="center"><a href="https://github.com/pierridotite/explore-compile-replay"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/ecr-cta-dark.svg"><img src="../../assets/ecr-cta-light.svg" alt="Abrir Explore-Compile-Replay en GitHub: la especificación y el artículo detrás de cada reproducción" width="284" height="44"></picture></a><br>
+<p align="center"><a href="https://github.com/pierridotite/explore-compile-replay"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/ecr-cta-dark.svg"><img src="../../assets/ecr-cta-light.svg" alt="Abrir Explore-Compile-Replay en GitHub: la especificación y el artículo detrás de cada reproducción" width="440" height="66"></picture></a><br>
 <sub><a href="https://doi.org/10.5281/zenodo.24565285">Leer el artículo</a> · <a href="https://github.com/pierridotite/explore-compile-replay#paper">Citarlo (BibTeX)</a></sub></p>
 
 ## Ejecuciones reales

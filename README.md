@@ -99,7 +99,7 @@ A tester that finds a bug took a path no script would have written. Each Android
 
 The traces follow Explore-Compile-Replay (ECR), my open format that compiles an agent's path into a [Maestro](https://maestro.dev) flow. Android only for now. ECR has its own repository and a paper, measured on LocalSend with traces these testers recorded: no injected regression ended green, and a one-step repair was accepted for 25 of the 26 traces broken by a reworded text.
 
-<p align="center"><a href="https://github.com/pierridotite/explore-compile-replay"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/ecr-cta-dark.svg"><img src="assets/ecr-cta-light.svg" alt="Open Explore-Compile-Replay on GitHub: the spec and the paper behind every replay" width="284" height="44"></picture></a><br>
+<p align="center"><a href="https://github.com/pierridotite/explore-compile-replay"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/ecr-cta-dark.svg"><img src="assets/ecr-cta-light.svg" alt="Open Explore-Compile-Replay on GitHub: the spec and the paper behind every replay" width="440" height="66"></picture></a><br>
 <sub><a href="https://doi.org/10.5281/zenodo.24565285">Read the paper</a> · <a href="https://github.com/pierridotite/explore-compile-replay#paper">Cite it (BibTeX)</a></sub></p>
 
 ## Real runs
