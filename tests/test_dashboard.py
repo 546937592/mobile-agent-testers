@@ -107,6 +107,19 @@ class Run(unittest.TestCase):
         self.assertIsNone(dashboard.locate([self.root, other], "1:../.."))
 
 
+class CraftedScreenTree(unittest.TestCase):
+    def test_a_doctype_or_entity_is_refused(self):
+        folder = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, folder, True)
+        good = '<hierarchy><node text="Save" bounds="[0,0][10,10]" clickable="true"/></hierarchy>'
+        (folder / "01.xml").write_text(good)
+        self.assertEqual(dashboard.screen_elements(folder / "01.xml")[0]["label"], "Save")
+        crafted = '<!DOCTYPE h [<!ENTITY x "EXPANDED">]><hierarchy><node text="&x;" bounds="[0,0][10,10]"/></hierarchy>'
+        (folder / "02.xml").write_text(crafted)
+        self.assertEqual(dashboard.screen_elements(folder / "02.xml"), [])
+        self.assertEqual(dashboard.screen_layout(folder / "02.xml"), [])
+
+
 class Export(unittest.TestCase):
     def test_the_static_demo_has_the_page_the_run_and_every_screen(self):
         out = Path(tempfile.mkdtemp())
@@ -133,22 +146,25 @@ class Server(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.root, True)
         self.anna = self.root / "android-anna" / "results" / "anna"
         (self.anna / "trace.params.json").write_text('{"TEXT_1": "S3cret-pass"}')
-        self.server = ThreadingHTTPServer(("127.0.0.1", 0), dashboard.make_handler(dashboard.App(self.root)))
+        self.app = dashboard.App(self.root)
+        self.server = ThreadingHTTPServer(("127.0.0.1", 0), dashboard.make_handler(self.app))
         threading.Thread(target=self.server.serve_forever, daemon=True).start()
         self.addCleanup(self.server.server_close)
         self.addCleanup(self.server.shutdown)
         self.base = f"http://127.0.0.1:{self.server.server_port}"
 
-    def get(self, path):
+    def get(self, path, token=True, headers=None):
+        req = urllib.request.Request(self.base + path, headers={**({"X-Dashboard-Token": self.app.token} if token else {}), **(headers or {})})
         try:
-            with urllib.request.urlopen(self.base + path) as r:
+            with urllib.request.urlopen(req) as r:
                 return r.status, r.read()
         except urllib.error.HTTPError as e:
             return e.code, e.read()
 
-    def post(self, path, body, header=True):
+    def post(self, path, body, header=True, token=True, headers=None):
         req = urllib.request.Request(self.base + path, data=json.dumps(body).encode(), method="POST",
-                                     headers={"Content-Type": "application/json", **({"X-Dashboard": "1"} if header else {})})
+                                     headers={"Content-Type": "application/json", **({"X-Dashboard": "1"} if header else {}),
+                                              **({"X-Dashboard-Token": self.app.token} if token else {}), **(headers or {})})
         try:
             with urllib.request.urlopen(req) as r:
                 return r.status, json.loads(r.read())
@@ -162,6 +178,32 @@ class Server(unittest.TestCase):
         self.assertEqual(code, 200)
         self.assertEqual(len(json.loads(body)["personas"]), 5)
         self.assertNotIn(b"S3cret-pass", body)
+
+    def test_other_sites_and_a_missing_token_are_refused(self):
+        key = "android-anna/results/anna"
+        port = self.server.server_port
+        rebound = {"Host": f"attacker.example:{port}"}   # DNS rebinding: the browser sends the site's own name
+        self.assertEqual(self.get("/api/run", headers=rebound)[0], 421)
+        self.assertEqual(self.get("/", headers=rebound)[0], 421)
+        self.assertEqual(self.post(f"/api/notes?persona={key}", {"screens": {}}, headers=rebound)[0], 421)
+        self.assertEqual(self.get("/api/run", headers={"Host": f"localhost:{port}"})[0], 200)
+        self.assertEqual(self.get("/api/run", token=False)[0], 403)
+        self.assertEqual(self.get("/api/run", token=False, headers={"X-Dashboard-Token": "guess"})[0], 403)
+        self.assertEqual(self.get(f"/api/run?t={self.app.token}", token=False)[0], 200)   # an <img> gives it in the URL
+        self.assertEqual(self.get(f"/api/screen?persona={key}&name=01.svg", token=False)[0], 403)
+        self.assertEqual(self.get("/", token=False)[0], 200)   # the page itself holds no result
+        self.assertEqual(self.post(f"/api/notes?persona={key}", {"screens": {}}, token=False)[0], 403)
+        self.assertEqual(self.post(f"/api/notes?persona={key}", {"screens": {}}, headers={"Origin": "http://attacker.example"})[0], 403)
+        self.assertFalse((self.anna / "trace.notes.json").exists())
+
+    def test_a_screenshot_never_runs_as_a_page(self):
+        key = "android-anna/results/anna"
+        req = urllib.request.Request(f"{self.base}/api/screen?persona={key}&name=01.svg", headers={"X-Dashboard-Token": self.app.token})
+        with urllib.request.urlopen(req) as r:
+            self.assertIn("sandbox", r.headers["Content-Security-Policy"])
+            self.assertIn("default-src 'none'", r.headers["Content-Security-Policy"])
+        with urllib.request.urlopen(self.base + "/") as r:
+            self.assertIn("script-src 'self'", r.headers["Content-Security-Policy"])
 
     def test_only_screenshots_are_served(self):
         key = "android-anna/results/anna"

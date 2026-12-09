@@ -17,14 +17,16 @@ flow that replays with no model. The dashboard changes only the checks of a trac
 steps, and keeps the explored trace as trace.explored.json the first time. With --ecr <clone>,
 a save is refused unless `ecr validate` accepts the trace (Node 22.18+).
 
-The results are private: the server listens on 127.0.0.1 only, and never serves
-trace.params.json (the texts the agent typed).
+The results are private: the server listens on 127.0.0.1 only, answers only requests addressed
+to 127.0.0.1 or localhost (no DNS rebinding), wants on every /api/ call a token made at each start
+and given in the link it prints, and never serves trace.params.json (the texts the agent typed).
 """
 import argparse
 import difflib
 import json
 import os
 import re
+import secrets
 import shutil
 import subprocess
 import sys
@@ -42,6 +44,11 @@ STATIC = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascri
           "/style.css": ("style.css", "text/css")}
 SCREEN = re.compile(r"^(\d{1,4})\.(png|svg)$")
 MEDIA = {"png": "image/png", "svg": "image/svg+xml"}
+# A screenshot never runs: an SVG opened on its own stays a picture, not a page of this origin.
+MEDIA_CSP = "sandbox; default-src 'none'; style-src 'unsafe-inline'; img-src data:"
+PAGE_CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; "
+            "connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'")
+MAX_XML = 5_000_000  # bytes: a screen tree is a few hundred KB at most
 NOTES_SCHEMA = "mobile-agent-testers.notes/0"
 SAME_SCREEN = 0.6   # Jaccard similarity above which two screenshots show the same screen
 SAME_LAYOUT = 0.85  # likeness of two screen trees without their texts above which they show the same screen
@@ -57,11 +64,25 @@ def read_json(path, default=None):
         return default
 
 
+def parse_screen_xml(xml_path):
+    """A saved screen tree. uiautomator never writes a DOCTYPE: one means a crafted file
+    (entity expansion), so it is refused, like a file too big to be a screen."""
+    try:
+        path = Path(xml_path)
+        if path.stat().st_size > MAX_XML:
+            return None
+        data = path.read_bytes()
+        if b"<!DOCTYPE" in data.upper() or b"<!ENTITY" in data.upper():
+            return None
+        return ET.fromstring(data)
+    except (ET.ParseError, OSError):
+        return None
+
+
 def screen_elements(xml_path):
     """Named elements of a saved screen tree: label, id, bounds, clickable. The system bars are left out."""
-    try:
-        root = ET.parse(xml_path).getroot()
-    except (ET.ParseError, OSError):
+    root = parse_screen_xml(xml_path)
+    if root is None:
         return []
     out = []
     for n in root.iter("node"):
@@ -81,9 +102,8 @@ def screen_elements(xml_path):
 def screen_layout(xml_path):
     """A screen's tree with no text: depth, kind of element, what it does, whether it has a name.
     It stays the same in every language and text size, so it matches screens with no ids."""
-    try:
-        root = ET.parse(xml_path).getroot()
-    except (ET.ParseError, OSError):
+    root = parse_screen_xml(xml_path)
+    if root is None:
         return []
     out = []
 
@@ -390,6 +410,7 @@ class App:
         self.root = self.roots[0]
         self.ecr = str(Path(ecr).resolve()) if ecr else None
         self.lock = threading.Lock()
+        self.token = secrets.token_urlsafe(24)   # in the link printed at start: a page of another site cannot know it
 
     def folder(self, key):
         """The results dir of a persona, only if it holds a trace and sits inside a run."""
@@ -404,6 +425,21 @@ def make_handler(app):
         def log_message(self, *args):   # paths can hold app names: keep the terminal quiet
             pass
 
+        def allowed_host(self):
+            """Only requests addressed to this server. A site that points its own name at 127.0.0.1
+            (DNS rebinding) still sends its name in Host, so it is refused."""
+            port = self.server.server_port
+            return (self.headers.get("Host") or "").lower() in (f"127.0.0.1:{port}", f"localhost:{port}")
+
+        def allowed_origin(self):
+            origin = self.headers.get("Origin")
+            port = self.server.server_port
+            return origin is None or origin in (f"http://127.0.0.1:{port}", f"http://localhost:{port}")
+
+        def has_token(self, q):
+            given = self.headers.get("X-Dashboard-Token") or q.get("t", [""])[0]
+            return secrets.compare_digest(given.encode(), app.token.encode())
+
         def send(self, code, body, kind="application/json"):
             data = body if isinstance(body, bytes) else (json.dumps(body, ensure_ascii=False) if kind == "application/json" else body).encode("utf-8")
             self.send_response(code)
@@ -411,15 +447,21 @@ def make_handler(app):
             self.send_header("Content-Length", str(len(data)))
             self.send_header("Cache-Control", "no-store")
             self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Referrer-Policy", "no-referrer")
+            self.send_header("Content-Security-Policy", PAGE_CSP if kind.startswith(("text/", "application/")) else MEDIA_CSP)
             self.end_headers()
             self.wfile.write(data)
 
         def do_GET(self):
+            if not self.allowed_host():
+                return self.send(421, {"error": "wrong host"})
             url = urlparse(self.path)
             q = parse_qs(url.query)
             if url.path in STATIC:
                 name, kind = STATIC[url.path]
                 return self.send(200, (PAGE / name).read_bytes(), kind)
+            if url.path.startswith("/api/") and not self.has_token(q):
+                return self.send(403, {"error": "open the link the dashboard printed: it holds the token"})
             if url.path == "/api/run":
                 with app.lock:
                     run = load_run(app.roots)
@@ -435,10 +477,13 @@ def make_handler(app):
             return self.send(404, {"error": "not found"})
 
         def do_POST(self):
-            # A page of another site cannot send this header without the browser asking first.
-            if self.headers.get("X-Dashboard") != "1" or "application/json" not in (self.headers.get("Content-Type") or ""):
-                return self.send(403, {"error": "refused"})
+            if not self.allowed_host():
+                return self.send(421, {"error": "wrong host"})
             url = urlparse(self.path)
+            # A page of another site can neither know the token nor send these headers without the browser asking first.
+            if (self.headers.get("X-Dashboard") != "1" or "application/json" not in (self.headers.get("Content-Type") or "")
+                    or not self.allowed_origin() or not self.has_token(parse_qs(url.query))):
+                return self.send(403, {"error": "refused"})
             folder = app.folder(parse_qs(url.query).get("persona", [""])[0])
             if not folder:
                 return self.send(404, {"error": "no such persona"})
@@ -480,6 +525,7 @@ def make_handler(app):
                 write_atomic(folder / "trace.json", trace)
             return self.send(200, {"ok": True, "checkedByEcr": bool(app.ecr)})
 
+    Handler.app = app
     return Handler
 
 
@@ -551,8 +597,9 @@ def main(argv=None):
         parser.error(f"{args.ecr} is not a clone of explore-compile-replay")
 
     server = ThreadingHTTPServer(("127.0.0.1", args.port), make_handler(App(roots, args.ecr)))
-    url = f"http://127.0.0.1:{server.server_port}/"
-    print(f"{count} paths. Map: {url}  (Ctrl+C to stop)")
+    app = server.RequestHandlerClass.app
+    url = f"http://127.0.0.1:{server.server_port}/#t={app.token}"
+    print(f"{count} paths. Map: {url}  (Ctrl+C to stop; the link holds a token, keep it to yourself)")
     if not args.no_browser:
         threading.Timer(0.5, lambda: webbrowser.open(url)).start()
     try:
